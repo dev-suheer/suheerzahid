@@ -22,11 +22,11 @@ export function Contact() {
             <CardContent className="p-5 sm:p-8 text-center">
               <div className="mb-8 space-y-4">
                 <a
-                  href="mailto:suheer.work18@gmail.com"
+                  href="mailto:suheer.dev@gmail.com"
                   className="group inline-flex items-center gap-2 text-sm sm:text-lg font-mono text-primary transition-colors hover:text-foreground"
                 >
                   <Mail className="h-5 w-5" />
-                  suheer.work18@gmail.com
+                  suheer.dev@gmail.com
                   <ArrowUpRight className="h-4 w-4 opacity-0 transition-all group-hover:opacity-100 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
               </div>
