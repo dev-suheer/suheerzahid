@@ -1,86 +1,71 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Briefcase } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { TechBadge } from "@/components/ui/tech-badge";
+import { StaggerChildren, staggerItem } from "@/components/motion/stagger-children";
+import { cn } from "@/lib/utils";
 import { experiences } from "@/data/experience";
 
 export function Experience() {
   return (
-    <>
-      <section id="experience" className="pt-20 sm:pt-32 px-6">
-        <div className="mx-auto max-w-4xl">
-          <SectionHeading
-            label="// experience"
-            title="Where I've Worked"
-            description="Not just experience on paper. Experience earned in production."
-          />
-        </div>
-      </section>
+    <section id="experience" className="py-16 sm:py-20 px-6">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading
+          align="left"
+          label="// experience"
+          title="Where I've Worked"
+          description="Not just experience on paper. Experience earned in production."
+        />
 
-      <section className="pb-20 sm:pb-32 px-6 pl-1 sm:px-6">
-        <div className="mx-auto max-w-4xl">
-          <div className="relative">
-            {/* Timeline line */}
-            <div className="absolute left-[19px] top-0 bottom-0 w-px bg-gradient-to-b from-primary/50 via-purple-500/50 to-transparent md:left-1/2 md:-translate-x-px" />
+        <StaggerChildren className="overflow-hidden rounded-2xl border border-border/50 bg-card/40 backdrop-blur-sm">
+          {experiences.map((exp, i) => {
+            const current = /present/i.test(exp.period);
 
-            <div className="space-y-12">
-              {experiences.map((exp, i) => (
-                <motion.div
-                  key={exp.company}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{
-                    duration: 0.5,
-                    delay: i * 0.1,
-                    ease: [0.21, 0.47, 0.32, 0.98],
-                  }}
-                  className={`relative flex flex-col gap-4 pl-12 md:pl-0 ${
-                    i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-                  }`}
-                >
-                  {/* Dot */}
-                  <div className="absolute left-[13px] top-6 z-10 flex h-3 w-3 items-center justify-center rounded-full border-2 border-primary bg-background md:left-1/2 md:-translate-x-1/2">
-                    <div className="h-1.5 w-1.5 rounded-full bg-primary" />
+            return (
+              <motion.div
+                key={exp.company}
+                variants={staggerItem}
+                className={cn(
+                  "group grid gap-4 p-6 transition-colors duration-300 hover:bg-background/40 sm:p-8 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] md:gap-10",
+                  i > 0 && "border-t border-dashed border-border/60"
+                )}
+              >
+                {/* When */}
+                <div className="flex items-center gap-3 md:flex-col md:items-start md:gap-3">
+                  <span className="font-mono text-xs tracking-wide text-primary">
+                    {exp.period}
+                  </span>
+                  {current && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-green-500/30 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-green-400">
+                      <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
+                      Current
+                    </span>
+                  )}
+                </div>
+
+                {/* What */}
+                <div>
+                  <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <h3 className="text-xl font-semibold tracking-tight transition-colors group-hover:text-primary">
+                      {exp.company}
+                    </h3>
+                    <span className="text-sm text-muted-foreground">{exp.role}</span>
                   </div>
-
-                  {/* Card */}
-                  <div className="md:w-[calc(50%-2rem)]">
-                    <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
-                      <CardContent className="p-6">
-                        <div className="mb-2 flex items-center gap-2">
-                          <Briefcase className="h-4 w-4 text-primary" />
-                          <span className="font-mono text-xs text-primary">
-                            {exp.period}
-                          </span>
-                        </div>
-                        <h3 className="text-lg font-semibold">{exp.company}</h3>
-                        <p className="mb-3 text-sm text-muted-foreground">
-                          {exp.role}
-                        </p>
-                        <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
-                          {exp.description}
-                        </p>
-                        <div className="flex flex-wrap gap-2">
-                          {exp.tech.map((t) => (
-                            <TechBadge key={t}>{t}</TechBadge>
-                          ))}
-                        </div>
-                      </CardContent>
-                    </Card>
+                  <p className="mb-5 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                    {exp.description}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {exp.tech.map((t) => (
+                      <TechBadge key={t}>{t}</TechBadge>
+                    ))}
                   </div>
-
-                  {/* Spacer for alternating layout */}
-                  <div className="hidden md:block md:w-[calc(50%-2rem)]" />
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+                </div>
+              </motion.div>
+            );
+          })}
+        </StaggerChildren>
+      </div>
+    </section>
   );
 }

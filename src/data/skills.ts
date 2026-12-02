@@ -1,11 +1,15 @@
 export interface Skill {
   name: string;
-  level: number; // 0-100
+  /** What kind of tool it is, shown as a small mono label on the tile. */
+  kind: string;
 }
 
 export interface SkillCategory {
   category: string;
+  /** lucide icon name, resolved through the iconMap in skills.tsx */
   icon: string;
+  blurb: string;
+  /** The first skill is shown as the featured (wide) tile. */
   skills: Skill[];
 }
 
@@ -13,34 +17,37 @@ export const skillCategories: SkillCategory[] = [
   {
     category: "Web Development",
     icon: "Globe",
+    blurb: "Typed, server-rendered frontends and the Node APIs behind them.",
     skills: [
-      { name: "TypeScript", level: 93 },
-      { name: "React / Next.js", level: 92 },
-      { name: "Node.js", level: 91 },
-      { name: "Angular", level: 87 },
-      { name: "GraphQL", level: 80 },
+      { name: "React / Next.js", kind: "Framework" },
+      { name: "TypeScript", kind: "Language" },
+      { name: "Node.js", kind: "Runtime" },
+      { name: "Angular", kind: "Framework" },
+      { name: "GraphQL", kind: "API" },
     ],
   },
   {
     category: "React Native",
-    icon: "Brain",
+    icon: "Smartphone",
+    blurb: "Cross-platform mobile apps, from the first build to the store release.",
     skills: [
-      { name: "Expo + Cli", level: 95 },
-      { name: "Firebase", level: 90 },
-      { name: "Redux", level: 85 },
-      { name: "Supabase", level: 88 },
-      { name: "App Store Deployment", level: 90 },
+      { name: "Expo + CLI", kind: "Toolchain" },
+      { name: "Firebase", kind: "Backend" },
+      { name: "Redux", kind: "State" },
+      { name: "Supabase", kind: "Backend" },
+      { name: "App Store Deployment", kind: "Release" },
     ],
   },
   {
     category: "Infrastructure",
     icon: "Server",
+    blurb: "Containers, cloud and pipelines that keep things running after launch.",
     skills: [
-      { name: "Docker", level: 90 },
-      { name: "Kubernetes", level: 85 },
-      { name: "AWS", level: 88 },
-      { name: "CI/CD", level: 87 },
-      { name: "PostgreSQL", level: 83 },
+      { name: "Docker", kind: "Containers" },
+      { name: "Kubernetes", kind: "Orchestration" },
+      { name: "AWS", kind: "Cloud" },
+      { name: "CI/CD", kind: "Automation" },
+      { name: "PostgreSQL", kind: "Database" },
     ],
   },
 ];

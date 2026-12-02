@@ -58,7 +58,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mb-6 font-mono text-sm text-muted-foreground"
+          className="mb-6 font-mono text-sm text-[#aeacac]"
         >
           @suheerzahid
         </motion.p>
@@ -68,7 +68,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="mx-auto mb-10 max-w-2xl text-md text-muted-foreground sm:text-xl"
+          className="mx-auto mb-10 max-w-2xl text-md text-[#aeacac] sm:text-lg"
         >
           Full Stack & React Native Developer with 4+ years turning complex
           ideas into scalable web apps, mobile experiences, and powerful admin
@@ -96,6 +96,14 @@ export function Hero() {
           >
             Get in Touch
           </a>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="flex flex-wrap items-center justify-center gap-4 mt-4"
+        >
           <div className="flex items-center gap-2">
             <a
               href="https://github.com/dev-suheer"
@@ -126,7 +134,7 @@ export function Hero() {
           className="mt-20"
         >
           <a
-            href="#about"
+            href="#projects"
             className="inline-flex flex-col items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
           >
             <span className="font-mono">scroll</span>
