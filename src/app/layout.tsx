@@ -1,35 +1,55 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono } from "next/font/google";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { CursorGlow } from "@/components/layout/cursor-glow";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Headings: characterful grotesque. Body: highly legible humanist sans.
+// Labels and code: a true developer mono. All three are variable fonts, so
+// any weight is available without extra downloads.
+const display = Bricolage_Grotesque({
+  variable: "--font-display",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const body = DM_Sans({
+  variable: "--font-body",
   subsets: ["latin"],
+  display: "swap",
 });
+
+const code = JetBrains_Mono({
+  variable: "--font-code",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const SITE_URL = "https://suheerzahid.com";
+const TITLE = "Suheer Zahid — Full Stack Developer";
+const DESCRIPTION =
+  "Full stack developer in Lahore, Pakistan. I build web apps, mobile experiences and admin panels with React, Next.js and Node.js, from first commit to production.";
 
 export const metadata: Metadata = {
-  title: "Suheer Zahid — Full Stack Developer",
-  description:
-    "Portfolio of Suheer Zahid (@suheerzahid) — Full Stack Developer building intelligent systems, from LLMs to computer vision.",
+  // Makes the generated opengraph-image URL absolute in link previews.
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Suheer Zahid — Full Stack Developer",
-    description:
-      "Full Stack Developer building intelligent systems, from LLMs to computer vision.",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: SITE_URL,
+    siteName: "Suheer Zahid",
+    locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Suheer Zahid — Full Stack Developer",
-    description:
-      "Full Stack Developer building intelligent systems, from LLMs to computer vision.",
-    creator: "@suheerzahid",
+    title: TITLE,
+    description: DESCRIPTION,
+    creator: "@suheerzahid_",
   },
 };
 
@@ -41,9 +61,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${display.variable} ${body.variable} ${code.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-grid">
+        <CursorGlow />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

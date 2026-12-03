@@ -4,7 +4,7 @@ export function TechBadge({ children }: { children: React.ReactNode }) {
   return (
     <Badge
       variant="secondary"
-      className="border-border/50 bg-secondary/50 text-xs font-mono"
+      className="type-meta border-border/50 bg-secondary/50 font-normal"
     >
       {children}
     </Badge>

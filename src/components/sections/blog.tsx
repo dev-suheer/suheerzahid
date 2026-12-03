@@ -13,7 +13,7 @@ export function Blog() {
     <section id="blog" className="py-16 sm:py-20 px-6">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
-          label="// blog"
+          label="Blog"
           title="Writing & Thinking"
           description="Thoughts on AI engineering, ML systems, and building products."
         />
@@ -33,15 +33,15 @@ export function Blog() {
                     <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
                   </div>
 
-                  <h3 className="mb-2 text-lg font-semibold transition-colors group-hover:text-primary">
+                  <h3 className="type-h3 mb-2 transition-colors group-hover:text-primary">
                     {post.title}
                   </h3>
 
-                  <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
+                  <p className="type-body mb-4 text-muted-foreground">
                     {post.excerpt}
                   </p>
 
-                  <div className="flex items-center gap-4 text-xs text-muted-foreground font-mono">
+                  <div className="type-meta flex items-center gap-4 text-muted-foreground">
                     <span>{post.date}</span>
                     <span className="flex items-center gap-1">
                       <Clock className="h-3 w-3" />

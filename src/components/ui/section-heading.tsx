@@ -1,7 +1,9 @@
 import { FadeIn } from "@/components/motion/fade-in";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { cn } from "@/lib/utils";
 
 interface SectionHeadingProps {
+  /** Short section name shown in the eyebrow, e.g. "Projects". */
   label: string;
   title: string;
   description?: string;
@@ -12,30 +14,16 @@ export function SectionHeading({
   label,
   title,
   description,
-  align = "center",
+  align = "left",
 }: SectionHeadingProps) {
-  const left = align === "left";
+  const center = align === "center";
 
   return (
-    <FadeIn className={cn("mb-10 sm:mb-12", left ? "text-left" : "text-center")}>
-      <span className="mb-4 inline-block font-mono text-sm tracking-wider text-primary uppercase">
-        {label}
-      </span>
-      <h2
-        className={cn(
-          "mb-4 font-bold tracking-tight",
-          left ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl"
-        )}
-      >
-        {title}
-      </h2>
+    <FadeIn className={cn("mb-10 sm:mb-14", center && "text-center")}>
+      <Eyebrow className="mb-4">{label}</Eyebrow>
+      <h2 className="type-h2 mb-4">{title}</h2>
       {description && (
-        <p
-          className={cn(
-            "max-w-2xl text-muted-foreground",
-            left ? "text-base leading-relaxed sm:text-lg" : "mx-auto"
-          )}
-        >
+        <p className={cn("type-lead max-w-2xl text-muted-foreground", center && "mx-auto")}>
           {description}
         </p>
       )}

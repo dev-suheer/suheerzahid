@@ -10,11 +10,10 @@ import { projects } from "@/data/projects";
 
 export function Projects() {
   return (
-    <section id="projects" className="py-16 sm:py-20 px-6">
+    <section id="projects" className="py-16 sm:pt-14 sm:pb-16 px-6">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
-          align="left"
-          label="// projects"
+          label="Projects"
           title="What I've Built"
           description="Production apps and client sites I've designed, built, and shipped, live and serving real users right now."
         />
@@ -46,7 +45,7 @@ export function Projects() {
                   <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-transparent to-transparent" />
 
                   {project.status && (
-                    <span className="absolute left-4 top-4 z-10 rounded-full border border-primary/30 bg-background/70 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-primary backdrop-blur-md">
+                    <span className="absolute left-4 top-4 z-10 rounded-full border border-primary/30 bg-background/70 px-2.5 py-0.5 type-tag text-primary backdrop-blur-md">
                       {project.status}
                     </span>
                   )}
@@ -58,10 +57,10 @@ export function Projects() {
 
                 {/* Body */}
                 <div className="flex flex-1 flex-col p-6">
-                  <h3 className="mb-2 text-xl font-semibold tracking-tight transition-colors group-hover:text-primary">
+                  <h3 className="type-h3 mb-2 transition-colors group-hover:text-primary">
                     {project.title}
                   </h3>
-                  <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
+                  <p className="type-body mb-6 text-muted-foreground">
                     {project.description}
                   </p>
 

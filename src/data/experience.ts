@@ -33,17 +33,9 @@ export const experiences: Experience[] = [
   {
     company: "IT Experts LLC",
     role: "Full Stack Developer",
-    period: "2020 — 2022",
+    period: "2022 — 2022",
     description:
       "Built web apps, admin dashboards, and REST APIs for business clients. Delivered internal tools that improved team operations.",
     tech: ["React.js", "Node.js", "Angular", "PostgreSQL", "REST APIs"],
   },
-  // {
-  //   company: "Code Ninja",
-  //   role: "Junior Frontend Developer",
-  //   period: "2019 — 2020",
-  //   description:
-  //     "Built web interfaces and integrated backend APIs. Shipped production-ready features while growing core development skills.",
-  //   tech: ["React.js", "Node.js", "TypeScript", "REST APIs"],
-  // },
 ];
