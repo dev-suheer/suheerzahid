@@ -34,7 +34,7 @@ export const blogPosts: BlogPost[] = [
   {
     title: "The State of Computer Vision in 2025",
     excerpt:
-      "From YOLO to vision transformers — a survey of what's working in production computer vision systems today.",
+      "A survey of what's working in production computer vision systems today, from YOLO to vision transformers.",
     date: "Sep 2025",
     readTime: "10 min read",
     tag: "CV",

@@ -1,3 +1,4 @@
+import { ArrowUp } from "lucide-react";
 import { GithubIcon, XIcon } from "@/components/ui/icons";
 import { Separator } from "@/components/ui/separator";
 
@@ -30,6 +31,13 @@ export function Footer() {
           </a>
         </div>
       </div>
+      <a
+        href="#top"
+        aria-label="Back to top"
+        className="fixed bottom-4 right-4 z-40 grid size-11 place-items-center rounded-full border border-primary/30 bg-background/90 text-primary shadow-md backdrop-blur-sm transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:bottom-6 sm:right-6"
+      >
+        <ArrowUp aria-hidden="true" className="size-4" />
+      </a>
     </footer>
   );
 }

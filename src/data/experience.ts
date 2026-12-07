@@ -10,7 +10,7 @@ export const experiences: Experience[] = [
   {
     company: "GlowingSoft Technologies",
     role: "Senior Full Stack Developer",
-    period: "2024 — Present",
+    period: "2024 to Present",
     description:
       "Building and shipping large-scale web platforms. Owning features end-to-end from backend APIs to frontend delivery.",
     tech: [
@@ -25,7 +25,7 @@ export const experiences: Experience[] = [
   {
     company: "Octa Tech LLC",
     role: "Full Stack Developer",
-    period: "2022 — 2024",
+    period: "2022 to 2024",
     description:
       "Delivered full stack web applications across multiple client projects. Handled everything from database design to production deployment.",
     tech: ["React.js", "Node.js", "TypeScript", "PostgreSQL", "AWS", "Docker"],
@@ -33,7 +33,7 @@ export const experiences: Experience[] = [
   {
     company: "IT Experts LLC",
     role: "Full Stack Developer",
-    period: "2022 — 2022",
+    period: "2022",
     description:
       "Built web apps, admin dashboards, and REST APIs for business clients. Delivered internal tools that improved team operations.",
     tech: ["React.js", "Node.js", "Angular", "PostgreSQL", "REST APIs"],

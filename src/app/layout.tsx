@@ -27,7 +27,7 @@ const code = JetBrains_Mono({
 });
 
 const SITE_URL = "https://suheerzahid.com";
-const TITLE = "Suheer Zahid — Full Stack Developer";
+const TITLE = "Suheer Zahid | Full Stack Developer";
 const DESCRIPTION =
   "Full stack developer in Lahore, Pakistan. I build web apps, mobile experiences and admin panels with React, Next.js and Node.js, from first commit to production.";
 

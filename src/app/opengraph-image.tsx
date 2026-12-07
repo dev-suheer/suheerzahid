@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 // Link-preview card shown when the site URL is pasted into WhatsApp,
 // LinkedIn, Slack, X, email, etc. Rendered to a static PNG at build time.
-export const alt = "Suheer Zahid — Full Stack Developer";
+export const alt = "Suheer Zahid | Full Stack Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

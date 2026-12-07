@@ -17,7 +17,7 @@ export const projects: Project[] = [
     tech: ["React", "MUI", "RTK Query", "Node.js", "MongoDB", "AWS"],
     gradient: "from-cyan-500/20 to-blue-600/20",
     url: "https://manage.theolivepod.com/",
-    image: "/images/projects/placeholder.svg",
+    image: "/images/projects-cover/olivepod.webp",
   },
   {
     title: "NailaArts",
@@ -49,11 +49,11 @@ export const projects: Project[] = [
   {
     title: "Samwav",
     description:
-      "A landing site for a rhythm app for musicians, with 380+ rhythms from Saudi, Gulf, Yemeni, Iraqi, Moroccan, Turkish, and Kurdish traditions.",
+      "A landing site for a rhythm app for musicians, with 380+ rhythms from Saudi, Gulf, Moroccan, Turkish, and Kurdish traditions.",
     tech: ["Next.js", "Tailwind", "Localization", "Mobile Responsive"],
     gradient: "from-purple-500/20 to-pink-600/20",
     url: "https://samwav.vercel.app/",
-    image: "/images/projects/placeholder.svg",
+    image: "/images/projects-cover/samwav.webp",
   },
   {
     title: "Dr. Shumaila Tanveer",
@@ -62,6 +62,6 @@ export const projects: Project[] = [
     tech: ["React", "Tailwind", "Vercel", "Mobile Responsive"],
     gradient: "from-teal-500/20 to-green-600/20",
     url: "https://www.drshumailatanveer.com/",
-    image: "/images/projects/placeholder.svg",
+    image: "/images/projects-cover/doc.webp",
   },
 ];

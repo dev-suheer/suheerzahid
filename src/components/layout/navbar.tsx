@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -42,7 +43,7 @@ export function Navbar() {
   const active = useActiveSection(sectionIds);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+    <header className="absolute inset-x-0 top-0 z-50 px-4 pt-4 md:fixed">
       <motion.nav
         initial={{ y: -30, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -50,10 +51,14 @@ export function Navbar() {
         className="mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full border border-border/60 bg-background/70 pl-2 pr-2 shadow-[0_8px_30px_rgb(0_0_0/0.35)] backdrop-blur-xl"
       >
         <a href="#top" className="flex items-center gap-2.5 rounded-full py-1 pl-1 pr-3" aria-label="Suheer Zahid, back to top">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-primary/30 bg-primary/10 font-mono text-xs font-bold tracking-tight text-primary">
-            SZ
-          </span>
-          <span className="hidden font-heading text-[0.9375rem] font-semibold tracking-tight sm:inline">Suheer Zahid</span>
+          <Image
+            src="/logo/logo.png"
+            alt=""
+            width={36}
+            height={36}
+            className="size-9 shrink-0 rounded-full object-contain"
+          />
+          {/* <span className="hidden font-heading text-[0.9375rem] font-semibold tracking-tight sm:inline">Suheer Zahid</span> */}
         </a>
 
         {/* Desktop */}

@@ -10,7 +10,7 @@ import { certifications } from "@/data/certifications";
 
 export function Certifications() {
   return (
-    <section id="certifications" className="py-16 sm:py-20 px-6">
+    <section id="certifications" className="py-16 sm:pt-10 sm:pb-16 px-6">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           label="Credentials"

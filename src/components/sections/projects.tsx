@@ -10,7 +10,7 @@ import { projects } from "@/data/projects";
 
 export function Projects() {
   return (
-    <section id="projects" className="py-16 sm:pt-14 sm:pb-16 px-6">
+    <section id="projects" className="py-16 sm:pt-10 sm:pb-16 px-6">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           label="Projects"
@@ -25,10 +25,10 @@ export function Projects() {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/50 bg-card/50 backdrop-blur-sm outline-none transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_0_30px_oklch(0.75_0.18_195/15%),0_0_80px_oklch(0.75_0.18_195/5%)] focus-visible:ring-2 focus-visible:ring-primary"
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/50 bg-card outline-none transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_0_30px_oklch(0.75_0.18_195/15%),0_0_80px_oklch(0.75_0.18_195/5%)] focus-visible:ring-2 focus-visible:ring-primary"
               >
                 {/* Cover */}
-                <div className="relative aspect-[16/10] overflow-hidden border-b border-border/50">
+                <div className="relative aspect-[16/10] overflow-hidden">
                   {/* Per-project tint + soft glow behind the image */}
                   <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient}`} />
                   <div className="absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-3xl opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
@@ -38,11 +38,11 @@ export function Projects() {
                     alt={`${project.title} preview`}
                     fill
                     sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    className="object-cover"
                   />
 
                   {/* Fade the cover into the card body */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-card to-transparent" />
 
                   {project.status && (
                     <span className="absolute left-4 top-4 z-10 rounded-full border border-primary/30 bg-background/70 px-2.5 py-0.5 type-tag text-primary backdrop-blur-md">

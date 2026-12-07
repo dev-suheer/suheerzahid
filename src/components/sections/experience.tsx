@@ -9,7 +9,7 @@ import { experiences } from "@/data/experience";
 
 export function Experience() {
   return (
-    <section id="experience" className="py-16 sm:pt-14 sm:pb-16 px-6">
+    <section id="experience" className="py-16 sm:pt-10 sm:pb-16 px-6">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           label="Experience"
